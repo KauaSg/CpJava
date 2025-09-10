@@ -14,7 +14,7 @@ public class FornecedorJdbcDAO implements FornecedorDAO {
 
     @Override
     public void salvar(Fornecedor f) {
-        final String insert = "INSERT INTO FORNECEDORES " +
+        final String insert = "INSERT INTO FORNECEDOR " +
                 "(NOME, CNPJ, EMAIL, TELEFONE, CATEGORIA, NOTA, ATIVO) " +
                 "VALUES (?, ?, ?, ?, ?, ?, 1)";
         try (PreparedStatement stmt = conexao.prepareStatement(insert)) {
@@ -41,7 +41,7 @@ public class FornecedorJdbcDAO implements FornecedorDAO {
 
     @Override
     public void atualizar(Fornecedor f) {
-        String sql = "UPDATE FORNECEDORES SET " +
+        String sql = "UPDATE FORNECEDOR SET " +
                 "NOME=?, CNPJ=?, EMAIL=?, TELEFONE=?, CATEGORIA=?, NOTA=?, ATIVO=? " +
                 "WHERE ID=?";
         try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
@@ -61,7 +61,7 @@ public class FornecedorJdbcDAO implements FornecedorDAO {
 
     @Override
     public void deletar(int id) {
-        String sql = "DELETE FROM FORNECEDORES WHERE ID=?";
+        String sql = "DELETE FROM FORNECEDOR WHERE ID=?";
         try (PreparedStatement stmt = conexao.prepareStatement(sql)) {
             stmt.setInt(1, id);
             stmt.executeUpdate();
@@ -73,7 +73,7 @@ public class FornecedorJdbcDAO implements FornecedorDAO {
     @Override
     public List<Fornecedor> listarTodos() {
         String sql = "SELECT ID, NOME, CNPJ, EMAIL, TELEFONE, CATEGORIA, NOTA, ATIVO " +
-                "FROM FORNECEDORES ORDER BY NOME";
+                "FROM FORNECEDOR ORDER BY NOME";
         List<Fornecedor> lista = new ArrayList<>();
         try (PreparedStatement stmt = conexao.prepareStatement(sql);
              ResultSet rs = stmt.executeQuery()) {
@@ -86,7 +86,7 @@ public class FornecedorJdbcDAO implements FornecedorDAO {
 
     @Override
     public Fornecedor buscarPorCnpj(String cnpj) {
-        String sql = "SELECT ID, NOME, CNPJ, EMAIL, TELEFONE, CATEGORIA, NOTA, ATIVO FROM FORNECEDORES WHERE CNPJ=?";
+        String sql = "SELECT ID, NOME, CNPJ, EMAIL, TELEFONE, CATEGORIA, NOTA, ATIVO FROM FORNECEDOR WHERE CNPJ=?";
         try (PreparedStatement ps = conexao.prepareStatement(sql)) {
             ps.setString(1, cnpj);
             try (ResultSet rs = ps.executeQuery()) {

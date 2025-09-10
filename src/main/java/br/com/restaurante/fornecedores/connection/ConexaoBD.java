@@ -10,9 +10,9 @@ public class ConexaoBD {
 
     private ConexaoBD() {
         try {
-            String url = "jdbc:oracle:thin:@oracle.fiap.com.br:1521:ORCL";
-            String usuario = "";
-            String senha = "";
+            String url = System.getenv("DB_URL");
+            String usuario = System.getenv("DB_USER");
+            String senha = System.getenv("DB_SENHA");
             conexao = DriverManager.getConnection(url, usuario, senha);
         } catch (SQLException e) {
             e.printStackTrace();
